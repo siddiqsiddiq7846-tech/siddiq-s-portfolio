@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siddiq | ECE Student Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Siddiq, a first-year B.E. Electronics and Communication Engineering student interested in embedded systems, VLSI and IoT. Shows the SmartGrain monitoring system project, skills and contact email. Dark metallic black and grey design with a realistic microchip background that receives electric pulses as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0d0f; --steel:#1a1c20; --line:#2b2e34; --mute:#8d929b; --text:#d9dce1; --bright:#f2f4f7; --pulse:#ffc857;
+  --head:"Oxanium","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.125rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,13,15,.93) 0%,rgba(12,13,15,.8) 38%,rgba(12,13,15,.12) 75%)}
+@media (max-width:900px){.veil{background:rgba(12,13,15,.8)}}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:calc(.9rem + env(safe-area-inset-top,0px)) clamp(1.25rem,6vw,5rem) .9rem;background:rgba(12,13,15,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header strong{font:700 1.15rem var(--head);color:var(--bright);letter-spacing:.04em}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:1rem;transition:color .2s}
+nav a:hover{color:var(--bright)}
+a:focus-visible{outline:2px solid var(--pulse);outline-offset:3px;border-radius:2px}
+main{position:relative;z-index:2;padding:0 clamp(1.25rem,6vw,5rem)}
+section{max-width:40rem;padding:clamp(4rem,11vh,7rem) 0}
+section#top{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:7rem}
+h1{font:700 clamp(3.6rem,12vw,8.2rem)/.95 var(--head);margin:0 0 1.5rem;letter-spacing:-.02em;background:linear-gradient(175deg,#fff 0%,#c5c9d0 32%,#6f747d 52%,#d8dbe0 70%,#8a8f98 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--bright);max-width:30rem;margin:0 0 2.2rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.5rem;font:600 1rem var(--head);text-decoration:none;color:var(--bright);border:1px solid #4a4e56;border-radius:3px;background:linear-gradient(180deg,#2a2d33,#17181b);transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--pulse);color:var(--pulse)}
+.btn.solid{background:linear-gradient(180deg,#e9ebef,#9ca1aa);color:#0c0d0f;border-color:#c9cdd3}
+.btn.solid:hover{color:#0c0d0f;border-color:var(--pulse);background:linear-gradient(180deg,#fff,#b8bcc4)}
+h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.15 var(--head);color:var(--bright);margin:0 0 1.2rem}
+h3{font:600 1.45rem var(--head);color:var(--bright);margin:0 0 .6rem}
+p{margin:0 0 1rem;max-width:36rem}
+.tags{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap}
+.tags li{padding:.3rem .8rem;border:1px solid var(--line);border-radius:3px;background:var(--steel);font-size:1rem;color:var(--text)}
+dl{margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute)} dd{margin:0;color:var(--bright)}
+@media (max-width:520px){.row{grid-template-columns:1fr;gap:.2rem}}
+.mail{font:600 clamp(1.15rem,3.6vw,1.6rem) var(--head);color:var(--pulse);text-decoration:none;word-break:break-all}
+.mail:hover{text-decoration:underline}
+footer{position:relative;z-index:2;padding:2rem clamp(1.25rem,6vw,5rem) 3rem;color:var(--mute);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<header>
+  <strong>Siddiq</strong>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section id="top">
+    <h1>Siddiq</h1>
+    <p class="lead">ECE student passionate about embedded systems and VLSI.</p>
+    <div class="btns">
+      <a class="btn solid" href="#project">View project</a>
+      <a class="btn" href="mailto:siddiqsiddiq7846@gmail.com">Email me</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I’m a first-year B.E. Electronics and Communication Engineering student. I like building real circuits and watching them react to the world around them.</p>
+    <p>My main interests are embedded systems, IoT and VLSI, and I learn best by building hardware that solves a real problem.</p>
+  </section>
+
+  <section id="project">
+    <h2>Project</h2>
+    <h3>SmartGrain Monitoring System</h3>
+    <p>Stored grain spoils when it gets too warm or too humid. This system watches both and tells the user the condition of the grain, so problems can be caught early.</p>
+    <p>Temperature and humidity sensors feed readings to an ESP32, which checks them and indicates the grain’s condition to the user.</p>
+    <ul class="tags" aria-label="Built with">
+      <li>ESP32</li><li>Temperature sensor</li><li>Humidity sensor</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div class="row"><dt>Strongest area</dt><dd>Hardware</dd></div>
+      <div class="row"><dt>Hardware used</dt><dd>ESP32, temperature and humidity sensors</dd></div>
+      <div class="row"><dt>Interests</dt><dd>Embedded systems, IoT, VLSI</dd></div>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <dl>
+      <div class="row"><dt>Degree</dt><dd>B.E. Electronics and Communication Engineering</dd></div>
+      <div class="row"><dt>Year</dt><dd>First year</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Have an idea, a project or an opportunity? Write to me.</p>
+    <a class="mail" href="mailto:siddiqsiddiq7846@gmail.com">siddiqsiddiq7846@gmail.com</a>
+  </section>
+</main>
+<footer>© 2026 Siddiq</footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,cx,cy,S,traces=[],pulses=[],glow=0,lastY=scrollY,nextAmb=0,lastT=0;
+  var N=8;
+
+  // seeded random so the die pattern stays stable
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+  var cells=[];(function(){var r=rng(42);for(var i=0;i<14*14;i++)cells.push({v:r(),a:r()})})();
+
+  function build(){
+    var dpr=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    cx=W>900?W*0.68:W/2;cy=H*0.5;
+    S=Math.min(W>900?W*0.34:W*0.62,H*0.62);
+    traces=[];
+    var half=S/2,pin=S*0.05,dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+    for(var side=0;side<4;side++){
+      var d=dirs[side],pr=[-d[1],d[0]];
+      for(var i=0;i<N;i++){
+        var t=(i+.5)/N-.5,off=t*S*.78;
+        var px=cx+d[0]*half+pr[0]*off, py=cy+d[1]*half+pr[1]*off;
+        var pts=[[px,py]];
+        function add(a,b){var l=pts[pts.length-1];pts.push([l[0]+d[0]*a+pr[0]*b,l[1]+d[1]*a+pr[1]*b])}
+        var f=Math.sign(t)*(Math.abs(t)*S*.2+S*.02);
+        add(pin+S*.04+(i%3)*S*.03,0);
+        add(Math.abs(f),f);
+        add(S*.08+(i%4)*S*.05,0);
+        add(Math.abs(f)*.6,f*.6);
+        var guard=0;
+        while(guard++<60){var l=pts[pts.length-1];if(l[0]<-40||l[0]>W+40||l[1]<-40||l[1]>H+40)break;add(80,0)}
+        var cum=[0];for(var k=1;k<pts.length;k++)cum.push(cum[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
+        traces.push({pts:pts,cum:cum,len:cum[cum.length-1],px:px,py:py,d:d});
+      }
+    }
+  }
+
+  function at(tr,dist){
+    var c=tr.cum,p=tr.pts;if(dist<0)dist=0;if(dist>tr.len)dist=tr.len;
+    for(var k=1;k<c.length;k++){if(dist<=c[k]){var u=(dist-c[k-1])/(c[k]-c[k-1]||1);return[p[k-1][0]+(p[k][0]-p[k-1][0])*u,p[k-1][1]+(p[k][1]-p[k-1][1])*u]}}
+    return p[p.length-1];
+  }
+
+  function spawn(fast){
+    if(pulses.length>70)return;
+    var tr=traces[(Math.random()*traces.length)|0];
+    pulses.push({tr:tr,d:tr.len,v:(fast?760:340)+Math.random()*240});
+  }
+
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.save();
+    ctx.translate(0,-Math.min(scrollY*0.06,160));
+    var half=S/2,x0=cx-half,y0=cy-half;
+
+    // traces
+    ctx.lineJoin='round';ctx.lineCap='round';
+    traces.forEach(function(tr){
+      ctx.beginPath();tr.pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});
+      ctx.strokeStyle='#2b2e34';ctx.lineWidth=Math.max(1.5,S*.007);ctx.stroke();
+      var e=tr.pts[tr.pts.length-1];
+      ctx.beginPath();ctx.arc(e[0],e[1],Math.max(2,S*.01),0,7);ctx.fillStyle='#3a3d44';ctx.fill();
+    });
+
+    // package body
+    var g=ctx.createLinearGradient(x0,y0,x0+S,y0+S);
+    g.addColorStop(0,'#44474e');g.addColorStop(.45,'#1c1d21');g.addColorStop(1,'#34373d');
+    rr(x0,y0,S,S,S*.04);ctx.fillStyle=g;ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle='#5b5f68';ctx.stroke();
+
+    // pins
+    var pw=S*.035,pl=S*.05;
+    for(var i=0;i<N;i++){
+      var o=((i+.5)/N-.5)*S*.78;
+      var pg=ctx.createLinearGradient(0,0,0,pl);
+      ctx.fillStyle='#a3a8b0';
+      ctx.fillRect(cx+o-pw/2,y0-pl,pw,pl);
+      ctx.fillRect(cx+o-pw/2,y0+S,pw,pl);
+      ctx.fillRect(x0-pl,cy+o-pw/2,pl,pw);
+      ctx.fillRect(x0+S,cy+o-pw/2,pl,pw);
+    }
+
+    // lid bevel
+    var ins=S*.07;
+    var lg=ctx.createLinearGradient(x0,y0,x0+S,y0+S);
+    lg.addColorStop(0,'#2e3036');lg.addColorStop(.5,'#141518');lg.addColorStop(1,'#26282d');
+    rr(x0+ins,y0+ins,S-2*ins,S-2*ins,S*.02);ctx.fillStyle=lg;ctx.fill();
+    ctx.strokeStyle='#484c54';ctx.lineWidth=1.2;ctx.stroke();
+
+    // die
+    var di=S*.17,ds=S-2*di,dx=x0+di,dy=y0+di;
+    ctx.fillStyle='#08090a';ctx.fillRect(dx,dy,ds,ds);
+    var cs=ds/14;
+    for(var r=0;r<14;r++)for(var c=0;c<14;c++){
+      var cell=cells[r*14+c];
+      ctx.fillStyle='rgba('+(60+cell.v*50|0)+','+(64+cell.v*52|0)+','+(70+cell.v*58|0)+','+(.35+cell.v*.3)+')';
+      ctx.fillRect(dx+c*cs+1,dy+r*cs+1,cs-2,cs-2);
+      if(glow>.02&&cell.a>.55){ctx.fillStyle='rgba(255,200,87,'+(glow*.35*cell.a)+')';ctx.fillRect(dx+c*cs+1,dy+r*cs+1,cs-2,cs-2)}
+    }
+    ctx.save();
+    if(glow>.02){ctx.shadowColor='rgba(255,200,87,'+glow+')';ctx.shadowBlur=S*.08*glow}
+    ctx.strokeStyle=glow>.02?'rgba(255,200,87,'+(.35+glow*.65)+')':'#6b7079';ctx.lineWidth=2;ctx.strokeRect(dx,dy,ds,ds);
+    ctx.restore();
+
+    // markings
+    ctx.fillStyle='#9a9fa8';ctx.font='600 '+(S*.045)+'px Oxanium,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('SGX-32',x0+ins+S*.03,y0+ins+S*.055);
+    ctx.beginPath();ctx.arc(x0+S-ins-S*.04,y0+S-ins-S*.04,S*.012,0,7);ctx.fillStyle='#6b7079';ctx.fill();
+
+    // pulses
+    pulses.forEach(function(p){
+      var tail=S*.22,steps=14;
+      for(var k=0;k<steps;k++){
+        var d1=p.d+tail*k/steps,d2=p.d+tail*(k+1)/steps;
+        if(d1>p.tr.len)break;
+        var a=at(p.tr,d1),b=at(p.tr,d2);
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+        ctx.strokeStyle='rgba(255,200,87,'+(1-k/steps)*.9+')';ctx.lineWidth=Math.max(2,S*.01);ctx.stroke();
+      }
+      var h=at(p.tr,p.d),rad=Math.max(6,S*.03);
+      var rg=ctx.createRadialGradient(h[0],h[1],0,h[0],h[1],rad);
+      rg.addColorStop(0,'rgba(255,245,210,1)');rg.addColorStop(.4,'rgba(255,200,87,.6)');rg.addColorStop(1,'rgba(255,200,87,0)');
+      ctx.fillStyle=rg;ctx.beginPath();ctx.arc(h[0],h[1],rad,0,7);ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function frame(t){
+    var dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
+    if(t>nextAmb){spawn(false);nextAmb=t+700+Math.random()*900}
+    for(var i=pulses.length-1;i>=0;i--){
+      var p=pulses[i];p.d-=p.v*dt;
+      if(p.d<=0){glow=Math.min(1,glow+.3);pulses.splice(i,1)}
+    }
+    glow=Math.max(0,glow-dt*1.6);
+    draw();requestAnimationFrame(frame);
+  }
+
+  build();
+  addEventListener('resize',function(){build();if(reduce)draw()});
+  if(reduce){draw();addEventListener('scroll',draw,{passive:true});return}
+  addEventListener('scroll',function(){
+    var dy=Math.abs(scrollY-lastY);lastY=scrollY;
+    var n=Math.min(4,1+Math.floor(dy/14));
+    for(var i=0;i<n;i++)spawn(true);
+  },{passive:true});
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
